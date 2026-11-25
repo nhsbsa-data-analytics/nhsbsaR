@@ -7,14 +7,15 @@
 \alias{nhsbsa_fabric_write_table}
 \title{Read and write lakehouse tables via OneLake API / REST API}
 \usage{
-nhsbsa_fabric_read_table(lakehouse, schema = NULL, table)
+nhsbsa_fabric_read_table(lakehouse, schema = NULL, table, workspace = NULL)
 
 nhsbsa_fabric_write_table(
   lakehouse,
   schema = NULL,
   table,
   data,
-  mode = "Overwrite"
+  mode = "Overwrite",
+  workspace = NULL
 )
 }
 \arguments{
@@ -24,9 +25,11 @@ nhsbsa_fabric_write_table(
 
 \item{table}{Character. Table name.}
 
+\item{workspace}{Character. Optional workspace name for when the lakehouse name is not unique.}
+
 \item{data}{tibble or data.frame to be written to the lakehouse.}
 
-\item{mode}{Character. \code{"Overwrite"} or \code{"Append"}.}
+\item{mode}{Character. \code{"Overwrite"} (default) or \code{"Append"}.}
 }
 \value{
 \code{nhsbsa_fabric_read_table()} returns a tibble.
@@ -38,11 +41,11 @@ A Spark session is NOT required.
 \details{
 You need the \code{FABRICQUERYR_TENANT_ID} environment variable set in \code{.Renviron}. This is an identifier of NHSBSA's corporate account with Fabric. Can be obtained from \url{https://app.fabric.microsoft.com} -> Profile icon -> Exclamation mark near Tenant Name.
 
-You also need \code{FABRIC_USERNAME} and \code{FABRIC_password} environment variables, which are likely already in place for use in \code{con_nhsbsa_fabric()}.
+You also need \code{FABRIC_USERNAME} and \code{FABRIC_PASSWORD} environment variables, which are likely already in place for use in \code{con_nhsbsa_fabric()}.
 
-\code{nhsbsa_fabric_write_table()} depends on package \pkg{arrow} and uploads Parquet files to a staging area under \verb{Files/} via OneLake API, then converts them to a Delta table using REST API and cleans up the staging area.
+\code{nhsbsa_fabric_write_table()} depends on package \pkg{arrow} and uploads Parquet files to a staging area under \verb{Files/}, then converts them to a Delta table and cleans up the staging area.
 
-\code{nhsbsa_fabric_read_table()} depends on package \pkg{nanoarrow} and a local Python environment, and uses OneLake API only.
+\code{nhsbsa_fabric_read_table()} depends on package \pkg{nanoarrow} and a local Python environment.
 Ensure \code{reticulate} is pointed at the appropriate Python instance, e.g.
 
 \code{Sys.setenv(RETICULATE_PYTHON = "C:/ProgramData/Anaconda3/python.exe")}
@@ -68,5 +71,4 @@ df <- nhsbsa_fabric_read_table(
   table = "mtcars"
   )
 }
-
 }

@@ -9,7 +9,7 @@
 \usage{
 nhsbsa_fabric_open_session(livy_url, conf = NULL, high_concurrency = F)
 
-nhsbsa_fabric_query(session, kind, code)
+nhsbsa_fabric_query(session = sess, kind = "pyspark", code)
 
 nhsbsa_fabric_close_session(session)
 }
