@@ -193,7 +193,7 @@ nhsbsa_fabric_open_session <- function(livy_url, conf = NULL, high_concurrency =
 #' @param kind Character. Only `"sql"` and `"pyspark"` are currently supported. In principle, `"sparkr"` and `"scala"` could be supported, but support is turned off, as it requires testing.
 #' @param code Character. The code to run, which can consist of one or multiple statements.
 #' @export
-nhsbsa_fabric_query <- function(session, kind, code) {
+nhsbsa_fabric_query <- function(session = sess, kind = "pyspark", code) {
 
   if (!kind %in% c("sql", "pyspark")) {
     stop("`kind` must be either 'sql' or 'pyspark'.")
