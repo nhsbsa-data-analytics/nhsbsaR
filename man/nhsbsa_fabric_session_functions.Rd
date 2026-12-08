@@ -50,9 +50,11 @@ Do not confuse with \code{con_nhsbsa_fabric()}, which uses a SQL endpoint/ODBC a
 These functions use proper Spark sessions, mirroring notebook behaviour, and can execute any code executable in a notebook.
 }
 \details{
-You need to have the \code{FABRICQUERYR_TENANT_ID} environment variable set in \code{.Renviron}. This is an identifier of NHSBSA's corporate account with Fabric. Can be obtained from \url{https://app.fabric.microsoft.com} -> Profile icon -> Exclamation mark near Tenant Name.
-
-On first use you will be prompted to authenticate via \url{https://login.microsoft.com/device}. This will save an authentication token on your device, which will be re-used for a while, but will expire after some time, at which point you will have to re-authenticate.
+You need to have two environment variables set in \code{.Renviron}.
+\itemize{
+\item \code{FABRICQUERYR_TENANT_ID}: obtained from \url{https://app.fabric.microsoft.com} -> Profile icon -> Exclamation mark near Tenant Name.
+\item \code{FABRICQUERYR_CLIENT_ID}: this was created on request via IT Service Desk and stored in \url{https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N}. Needed to authenticate with your own Microsoft account, through our NHSBSA's Entra app registration instead of the default Azure CLI app, which Microsoft blocks.
+}
 
 Run 'lazy' intermediate queries, pull the results into local R for testing, or run final queries with the results saved as lakehouse tables.
 

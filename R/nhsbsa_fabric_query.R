@@ -7,9 +7,9 @@
 #'
 #' @details
 #'
-#' You need to have the `FABRICQUERYR_TENANT_ID` environment variable set in `.Renviron`. This is an identifier of NHSBSA's corporate account with Fabric. Can be obtained from <https://app.fabric.microsoft.com> -> Profile icon -> Exclamation mark near Tenant Name.
-#'
-#' On first use you will be prompted to authenticate via <https://login.microsoft.com/device>. This will save an authentication token on your device, which will be re-used for a while, but will expire after some time, at which point you will have to re-authenticate.
+#' You need to have two environment variables set in `.Renviron`.
+#' - `FABRICQUERYR_TENANT_ID`: obtained from <https://app.fabric.microsoft.com> -> Profile icon -> Exclamation mark near Tenant Name.
+#' - `FABRICQUERYR_CLIENT_ID`: this was created on request via IT Service Desk and stored in <https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N>. Needed to authenticate with your own Microsoft account, through our NHSBSA's Entra app registration instead of the default Azure CLI app, which Microsoft blocks.
 #'
 #' Run 'lazy' intermediate queries, pull the results into local R for testing, or run final queries with the results saved as lakehouse tables.
 #'
@@ -169,18 +169,29 @@
 #' @export
 nhsbsa_fabric_open_session <- function(livy_url, conf = NULL, high_concurrency = F) {
 
-  aad_token <- AzureAuth::get_azure_token(
-    resource  = "https://api.fabric.microsoft.com",
-    tenant    = Sys.getenv("FABRICQUERYR_TENANT_ID"),
-    app       = "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
-    auth_type = "device_code"
-  )
+  # Deprecated approach: device_code method using the browser
+  # aad_token <- AzureAuth::get_azure_token(
+  #   resource  = "https://api.fabric.microsoft.com",
+  #   tenant    = Sys.getenv("FABRICQUERYR_TENANT_ID"),
+  #   app       = "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+  #   auth_type = "device_code"
+  # )
+  #
+  # sess <- fabricQueryR::fabric_livy_session(
+  #   livy_url,
+  #   token = aad_token$credentials$access_token,
+  #   conf = conf,
+  #   high_concurrency = high_concurrency
+  # )
+
+  # New approach: resource_owner method via an Entra ID "app" created via an IT ticket
+  # with CLIENT_ID saved in FABRICQUERYR_CLIENT_ID env var
+
+  auth_args <- nhsbsa_fabric_auth_args()
 
   sess <- fabricQueryR::fabric_livy_session(
     livy_url,
-    token = aad_token$credentials$access_token,
-    conf = conf,
-    high_concurrency = high_concurrency
+    auth_args = auth_args
   )
 
   sess$wait()
