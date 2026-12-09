@@ -50,10 +50,11 @@ Do not confuse with \code{con_nhsbsa_fabric()}, which uses a SQL endpoint/ODBC a
 These functions use proper Spark sessions, mirroring notebook behaviour, and can execute any code executable in a notebook.
 }
 \details{
-You need to have two environment variables set in \code{.Renviron}.
+You need to have the following environment variables set in \code{.Renviron}.
 \itemize{
 \item \code{FABRICQUERYR_TENANT_ID}: obtained from \url{https://app.fabric.microsoft.com} -> Profile icon -> Exclamation mark near Tenant Name.
-\item \code{FABRICQUERYR_CLIENT_ID}: this was created on request via IT Service Desk and stored in \url{https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N}. Needed to authenticate with your own Microsoft account, through our NHSBSA's Entra app registration instead of the default Azure CLI app, which Microsoft blocks.
+\item \code{FABRICQUERYR_CLIENT_ID}: obtained from \url{https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N} where it is stored currently and may be moved to Azure Key Vault in the future. This is the Application (client) ID of the NHSBSA Entra app registration and service principal (SPN) named \code{spn-fabric-query-r}, which IT Service Desk created on request. It lets you authenticate to Fabric with your own account, instead of through the default Azure CLI app, which Microsoft blocks. The SPN only identifies the application, so you get your own account's permissions, and no client secret is needed.
+\item \code{FABRIC_USERNAME} and \code{FABRIC_PASSWORD}: the same variables as those used by \code{con_nhsbsa_fabric()}.
 }
 
 Run 'lazy' intermediate queries, pull the results into local R for testing, or run final queries with the results saved as lakehouse tables.

@@ -7,9 +7,10 @@
 #'
 #' @details
 #'
-#' You need to have two environment variables set in `.Renviron`.
+#' You need to have the following environment variables set in `.Renviron`.
 #' - `FABRICQUERYR_TENANT_ID`: obtained from <https://app.fabric.microsoft.com> -> Profile icon -> Exclamation mark near Tenant Name.
-#' - `FABRICQUERYR_CLIENT_ID`: this was created on request via IT Service Desk and stored in <https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N>. Needed to authenticate with your own Microsoft account, through our NHSBSA's Entra app registration instead of the default Azure CLI app, which Microsoft blocks.
+#' - `FABRICQUERYR_CLIENT_ID`: obtained from <https://nhsbsauk.sharepoint.com/:t:/s/InsightTeam-DataAnalyticsLearningLabDALL/IQDKUfTt1eVKSLoq2ynmTknYARXvvfARWi1E_5pBj_InCbo?e=emOo2N> where it is stored currently and may be moved to Azure Key Vault in the future. This is the Application (client) ID of the NHSBSA Entra app registration and service principal (SPN) named `spn-fabric-query-r`, which IT Service Desk created on request. It lets you authenticate to Fabric with your own account, instead of through the default Azure CLI app, which Microsoft blocks. The SPN only identifies the application, so you get your own account's permissions, and no client secret is needed.
+#' - `FABRIC_USERNAME` and `FABRIC_PASSWORD`: the same variables as those used by `con_nhsbsa_fabric()`.
 #'
 #' Run 'lazy' intermediate queries, pull the results into local R for testing, or run final queries with the results saved as lakehouse tables.
 #'
